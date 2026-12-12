@@ -31,11 +31,11 @@
         "locator": "Opening paragraph and second checklist item, integrate the exact-cell law and find the large-product coefficient and error order. 首段与核对清单第二项，从精确胞元律积分求大乘积系数与误差阶。",
         "path": "README.md",
         "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem on large-product profiles and Integration of the endpoint estimate, using the phase-uniform estimate proved in the preceding subsections. loning 在同一议题的后续评论中给出了书面证明。大乘积剖面定理和端点估计的积分一节，使用前面各节已证的相位一致估计。",
-        "revision": "04397cf8696481e96c30eb0e005da78836437dc5",
-        "sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a"
+        "revision": "3b868848847ea3535102f3360c2e4b81ed29ffb0",
+        "sha256": "19014d42dafb2bf669e94a9d0a0c3676f38aac4f9dae0b455545bd908825f340"
       },
       "state": "preparing",
-      "target_digest": "05cd6b8bd493b8118a80b21f1feacc2efef8200a48b558d2e8cd01ae329e7fe1"
+      "target_digest": "6a65b9dd6044a47d8c6ece1cee1f67e45db069df5def40e6d3b1ff95fe166202"
     }
   }
 }
