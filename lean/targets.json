@@ -24,6 +24,30 @@
           "value": "它确定精确交叉的完整迹范数剖面的首个修正及系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The symbol excludes zero frequency at every periodic seam. Open endpoints are Lebesgue null sets. The source gives a bounded width average near zero and the eventual bound starts above four.",
+        "correspondence": {
+          "conclusion": "The profile minus four divided by pi has the stated positive leading coefficient with absolute remainder bounded by a fixed multiple of the natural logarithm of the product divided by the product for all sufficiently large products.",
+          "correspondence": "Restriction to the cell and zero extension preserve the full trace norm of the cell operator. Removing interval endpoints leaves the Lebesgue integrals unchanged. The eventual absolute bound is the source big O estimate.",
+          "definitions": "The Lean target uses the zero extension of the difference of the exact cell symbol and the zeroth coefficient, its full trace norm, a probability phase average divided by width, and a normalized width integral.",
+          "hypotheses": "Cell widths are positive and phases are real. Positive products define the width integrals. Representation by a trace-class operator and both integrability conditions are proof obligations.",
+          "reviewer": "site-review-UPN-2N1dd0JQPjY1rMZQkpnXaL5vb3n9kBlCgjBW1m0",
+          "scope": "The conclusion concerns the asymptotic of the exact analytic profile. The earlier fixed-product physical limit identifies this same profile under either depth floor. The independently asked phase-uniform local law supplies a step of the written proof.",
+          "source_statement": "The opening paragraph and second checklist item of Books issue 10021 ask for the leading correction and an explicit error order starting from the exact Bloch symbol. The subsequent comment states the resulting profile expansion in equation two."
+        },
+        "dependencies": "The proof uses the exact positive-frequency trace-class series, the zeroth Cauchy coefficient, bounds for the adjacent corners and other Fourier coefficients, and integration of the phase-averaged local law.",
+        "domains": "The cell vectors are complex Lebesgue square-integrable functions, represented by restriction and zero extension in the real-line space. Frequency indices are integers, while width, phase and product are real.",
+        "evidence": {
+          "audit_sha256": "eec50164c2c040d3da71fe68290dbf30bb5a9a437bb32d2adbb62ada7c55fcde",
+          "owner_pull_request": 2,
+          "proposal_sha256": "39fe48592197c584f99a86afcbcf3414cf813d71d95ebfe7f47adf6c54d152b6"
+        },
+        "nonvacuity": "Trace class and both integrability clauses ensure the defining profile quantities are finite. An unbounded ray of products is constrained by a positive remainder scale.",
+        "preparer": "site-publication-3b868848847ea3535102f3360c2e4b81ed29ffb0",
+        "reviewer": "site-review-UPN-2N1dd0JQPjY1rMZQkpnXaL5vb3n9kBlCgjBW1m0",
+        "source_sha256": "19014d42dafb2bf669e94a9d0a0c3676f38aac4f9dae0b455545bd908825f340",
+        "target_digest": "6a65b9dd6044a47d8c6ece1cee1f67e45db069df5def40e6d3b1ff95fe166202"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "3b868848847ea3535102f3360c2e4b81ed29ffb0",
         "sha256": "19014d42dafb2bf669e94a9d0a0c3676f38aac4f9dae0b455545bd908825f340"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a65b9dd6044a47d8c6ece1cee1f67e45db069df5def40e6d3b1ff95fe166202"
     }
   }
