@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090624-79D8-LargeProductCoefficientOfTheCauchyBlochCrossover",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the first correction to the limiting full trace-norm profile as the product tends to infinity. Starting from the exact Bloch symbol, prove\n$$\\Phi(c)-\\frac4\\pi=\\frac{4\\log^2(c/4)}{\\pi c}\n     +O\\!\\left(\\frac{\\log c}{c}\\right)\\qquad(c\\to\\infty).$$",
+          "title": "Large-product coefficient of the full Cauchy Bloch crossover profile",
+          "value": "It determines the first correction and its coefficient for the exact full trace-norm crossover profile."
+        },
+        "zh": {
+          "statement": "确定乘积趋于无穷大时完整迹范数极限剖面的首个修正。从精确的布洛赫符号出发证明\n$$\\Phi(c)-\\frac4\\pi=\\frac{4\\log^2(c/4)}{\\pi c}\n     +O\\!\\left(\\frac{\\log c}{c}\\right)\\qquad(c\\to\\infty).$$",
+          "title": "柯西布洛赫交叉剖面完整迹范数的大乘积极限系数",
+          "value": "它确定精确交叉的完整迹范数剖面的首个修正及系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "Opening paragraph and second checklist item, integrate the exact-cell law and find the large-product coefficient and error order. 首段与核对清单第二项，从精确胞元律积分求大乘积系数与误差阶。",
+        "path": "README.md",
+        "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem on large-product profiles and Integration of the endpoint estimate, using the phase-uniform estimate proved in the preceding subsections. loning 在同一议题的后续评论中给出了书面证明。大乘积剖面定理和端点估计的积分一节，使用前面各节已证的相位一致估计。",
+        "revision": "04397cf8696481e96c30eb0e005da78836437dc5",
+        "sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a"
+      },
+      "state": "preparing",
+      "target_digest": "05cd6b8bd493b8118a80b21f1feacc2efef8200a48b558d2e8cd01ae329e7fe1"
+    }
+  }
 }
