@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use complex Lebesgue $L^2(0,b)$ for $b>0$. Write $e_\\xi(x)=e^{i\\xi x}$ and let $e_\\xi\\otimes e_\\xi$ act by $f\\mapsto e_\\xi\\langle e_\\xi,f\\rangle$, with the inner product linear in its second argument. With $\\xi_j=(\\theta+2\\pi j)/b$, define",
+      "id": "cell_hilbert_and_pairing",
+      "lean_fragment": "abbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use complex Lebesgue $L^2(0,b)$ for $b>0$. Write $e_\\xi(x)=e^{i\\xi x}$ and let $e_\\xi\\otimes e_\\xi$ act by $f\\mapsto e_\\xi\\langle e_\\xi,f\\rangle$, with the inner product linear in its second argument. With $\\xi_j=(\\theta+2\\pi j)/b$, define\n$$F_b(\\theta)=\\frac{2\\pi}{b}\\sum_{\\substack{j\\in\\mathbb Z\\\\\\xi_j>0}}e^{-\\xi_j}(e_{\\xi_j}\\otimes e_{\\xi_j}).$$\nThe strict frequency cutoff applies also at the phase seam. Let $C_0(b)$ have kernel $[1-i(x-y)]^{-1}$ on the cell. Write $\\|\\cdot\\|_1$ for the full trace norm and use natural logarithms. With normalized phase measure $d\\mu=d\\theta/(2\\pi)$, set",
+      "id": "exact_bloch_difference",
+      "lean_fragment": "noncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyBlochFrequency (b θ : ℝ) (j : ℤ) : ℝ :=\n  (θ + 2 * Real.pi * (j : ℝ)) / b\n\nnoncomputable def cauchyBlochKernel (b θ : ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle (Ioo 0 b) (Ioo 0 b) (fun x y =>\n    ((2 * Real.pi / b : ℝ) : ℂ) *\n      (∑' j : ℤ,\n        let ξ := cauchyBlochFrequency b θ j\n        if 0 < ξ then\n          Complex.exp (-(ξ : ℂ)) *\n            Complex.exp (Complex.I * (ξ : ℂ) * ((x : ℂ) - (y : ℂ)))\n        else 0) -\n      (1 - Complex.I * ((x : ℂ) - (y : ℂ)))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strict frequency cutoff applies also at the phase seam. Let $C_0(b)$ have kernel $[1-i(x-y)]^{-1}$ on the cell. Write $\\|\\cdot\\|_1$ for the full trace norm and use natural logarithms. With normalized phase measure $d\\mu=d\\theta/(2\\pi)$, set\n$$q(b)=\\frac1b\\int_0^{2\\pi}\\|F_b(\\theta)-C_0(b)\\|_1\\,d\\mu(\\theta),\\quad",
+      "id": "full_trace_norm",
+      "lean_fragment": "def cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The strict frequency cutoff applies also at the phase seam. Let $C_0(b)$ have kernel $[1-i(x-y)]^{-1}$ on the cell. Write $\\|\\cdot\\|_1$ for the full trace norm and use natural logarithms. With normalized phase measure $d\\mu=d\\theta/(2\\pi)$, set\n$$q(b)=\\frac1b\\int_0^{2\\pi}\\|F_b(\\theta)-C_0(b)\\|_1\\,d\\mu(\\theta),\\quad",
+      "id": "trace_class_and_phase_average",
+      "lean_fragment": "noncomputable def cauchyBlochTraceNorm (b θ : ℝ) : ℝ :=\n  sSup (cauchyTraceSums (cauchyKernelPairing (cauchyBlochKernel b θ)))\n\nnoncomputable def cauchyBlochAverage (b : ℝ) : ℝ :=\n  (1 / (2 * Real.pi * b)) *\n    (∫ θ in Ioo 0 (2 * Real.pi), cauchyBlochTraceNorm b θ)\n\nnoncomputable def cauchyBlochProfile (c : ℝ) : ℝ :=\n  (2 / Real.pi) * (2 + (4 / c) * (∫ b in Ioo 0 (c / 4), cauchyBlochAverage b))\n\ndef wishpool_target_prop : Prop :=\n  (∀ b : ℝ, 0 < b →\n    (∀ θ : ℝ, ∃ T : CauchyCornerOperator,\n      cauchyRepresents (cauchyBlochKernel b θ) T ∧ cauchyIsTraceClass T) ∧\n    IntegrableOn (cauchyBlochTraceNorm b) (Ioo 0 (2 * Real.pi))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$q(b)=\\frac1b\\int_0^{2\\pi}\\|F_b(\\theta)-C_0(b)\\|_1\\,d\\mu(\\theta),\\quad\nQ(c)=\\frac4c\\int_0^{c/4}q(b)\\,db,\\quad\\Phi(c)=\\frac2\\pi\\bigl(2+Q(c)\\bigr).$$",
+      "id": "width_integral_and_profile",
+      "lean_fragment": "noncomputable def cauchyBlochProfile (c : ℝ) : ℝ :=\n  (2 / Real.pi) * (2 + (4 / c) * (∫ b in Ioo 0 (c / 4), cauchyBlochAverage b))\n\ndef wishpool_target_prop : Prop :=\n  (∀ b : ℝ, 0 < b →\n    (∀ θ : ℝ, ∃ T : CauchyCornerOperator,\n      cauchyRepresents (cauchyBlochKernel b θ) T ∧ cauchyIsTraceClass T) ∧\n    IntegrableOn (cauchyBlochTraceNorm b) (Ioo 0 (2 * Real.pi))) ∧\n  (∀ c : ℝ, 0 < c → IntegrableOn cauchyBlochAverage (Ioo 0 (c / 4))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the first correction to the limiting full trace-norm profile as the product tends to infinity. Starting from the exact Bloch symbol, prove\n$$\\Phi(c)-\\frac4\\pi=\\frac{4\\log^2(c/4)}{\\pi c}\n     +O\\!\\left(\\frac{\\log c}{c}\\right)\\qquad(c\\to\\infty).$$",
+      "id": "large_product_expansion",
+      "lean_fragment": "  ∃ C c₀ : ℝ, 0 ≤ C ∧ 4 < c₀ ∧ ∀ c : ℝ, c₀ ≤ c →\n    |cauchyBlochProfile c - 4 / Real.pi -\n      4 * (Real.log (c / 4)) ^ 2 / (Real.pi * c)| ≤ C * Real.log c / c",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-04397cf8696481e96c30eb0e005da78836437dc5",
+  "reading": {
+    "en": {
+      "contribution": "The target makes the trace class and integrability requirements explicit and asks for an eventual bound on the remainder. The leading correction is four times the square of the natural logarithm of one quarter of the product, divided by pi times the product. The error is bounded by a constant times the natural logarithm of the product divided by the product.",
+      "credit": "Loning posed the question in the opening paragraph and second checklist item of Trureturing Books issue 10021. Loning later gave the written proof in Large-product endpoint asymptotic, in the theorem and the section Integration of the endpoint estimate.",
+      "motivation": "The exact Bloch symbol defines a full trace norm crossover profile that tends to four divided by pi. Determining its first correction gives the rate and coefficient of that approach.",
+      "statement": "Determine the first correction to the limiting full trace-norm profile as the product tends to infinity. Starting from the exact Bloch symbol, prove\n$$\\Phi(c)-\\frac4\\pi=\\frac{4\\log^2(c/4)}{\\pi c}\n     +O\\!\\left(\\frac{\\log c}{c}\\right)\\qquad(c\\to\\infty).$$",
+      "title": "Large-product coefficient of the full Cauchy Bloch crossover profile"
+    },
+    "zh": {
+      "contribution": "目标明确要求精确胞元差为迹类，并要求相位和宽度积分可积。首项是乘积四分之一的自然对数平方乘以四，再除以圆周率与乘积之积。对充分大的乘积，余项绝对值不超过乘积的自然对数除以乘积再乘一个固定常数。",
+      "credit": "loning 在 Trureturing Books 第一万零二十一号议题的首段和清单第二项提出该问题，后来在同一议题的《大乘积端点渐近》评论中给出书面证明，见定理及端点估计的积分一节。",
+      "motivation": "精确布洛赫符号给出一个完整迹范数交叉剖面，其极限为四除以圆周率。求首个渐近修正可以确定这个剖面趋近极限的速度和系数。",
+      "statement": "确定乘积趋于无穷大时完整迹范数极限剖面的首个修正。从精确的布洛赫符号出发证明\n$$\\Phi(c)-\\frac4\\pi=\\frac{4\\log^2(c/4)}{\\pi c}\n     +O\\!\\left(\\frac{\\log c}{c}\\right)\\qquad(c\\to\\infty).$$",
+      "title": "柯西布洛赫交叉剖面完整迹范数的大乘积极限系数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090624-79D8-LargeProductCoefficientOfTheCauchyBlochCrossover",
+  "review_scope": {
+    "boundary_cases": "The frequency cutoff excludes equality even at the seam. Open endpoints leave the Lebesgue integrals unchanged. The source supplies boundedness near zero width. The eventual product bound starts at a threshold greater than four.",
+    "correspondence": {
+      "conclusion": "The frozen inequality gives a positive leading correction of four times the square of the natural logarithm of one quarter of the product, over pi times the product, with remainder bounded by a fixed multiple of the logarithm of the product over the product.",
+      "correspondence": "Zero extension preserves the cell operator matrix entries and nonzero singular values. The normalized phase and width integrals in the source are the corresponding Lebesgue integrals in the target. The final quantifiers express the eventual absolute remainder bound.",
+      "definitions": "The target uses a zero-extended Cauchy cell kernel difference, the full trace norm of that difference, its normalized phase average and the normalized integral over the cell width.",
+      "hypotheses": "The cell width is positive, the phase ranges over the real line and product parameters are positive for the width integrals. Trace class and both integrability conditions are obligations of the target.",
+      "reviewer": "site-review-cCEkBGnyk8rCVoa6OibnXea7bSXlBW6GimMvIEmJuD4",
+      "scope": "The theorem concerns the fixed-product limiting profile defined by the exact symbol. The physical limit under the two depth floors is background from the earlier crossover cited in the written proof. The separately requested uniform local law is used in the written argument for the global coefficient.",
+      "source_statement": "The opening paragraph and the second checklist item of issue 10021 ask for the first correction to the exact full trace norm profile and an explicit error order. Equation two of the later comment states the answer encoded in the frozen target."
+    },
+    "dependencies": "The analytic argument uses the positive-frequency trace-class series, the zeroth Cauchy coefficient, adjacent-corner comparison, uniform control of the remaining Fourier coefficients and integration of the resulting phase average.",
+    "domains": "Cell functions are complex Lebesgue square-integrable functions on an open interval. The target extends them by zero on the real line, uses integer frequency indices and integrates one real phase period and a bounded interval of positive widths.",
+    "nonvacuity": "Trace class and both integrability clauses ensure that the exact profile has finite defining quantities. The quantified product range is unbounded above, and the stated remainder scale is positive on that range.",
+    "preparer": "site-publication-04397cf8696481e96c30eb0e005da78836437dc5",
+    "reviewer": "site-review-cCEkBGnyk8rCVoa6OibnXea7bSXlBW6GimMvIEmJuD4",
+    "source_sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a",
+    "target_digest": "05cd6b8bd493b8118a80b21f1feacc2efef8200a48b558d2e8cd01ae329e7fe1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "Opening paragraph and second checklist item, integrate the exact-cell law and find the large-product coefficient and error order. 首段与核对清单第二项，从精确胞元律积分求大乘积系数与误差阶。",
+    "path": "README.md",
+    "prior_credit": "loning supplied the subsequent written proof in the same issue thread. The theorem on large-product profiles and Integration of the endpoint estimate, using the phase-uniform estimate proved in the preceding subsections. loning 在同一议题的后续评论中给出了书面证明。大乘积剖面定理和端点估计的积分一节，使用前面各节已证的相位一致估计。",
+    "revision": "04397cf8696481e96c30eb0e005da78836437dc5",
+    "sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a"
+  },
+  "source_digest": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a",
+  "sources": {
+    "README.md": {
+      "sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory Set Filter\nopen scoped BigOperators ENNReal\n\nabbrev CauchyCornerHilbert := Lp ℂ 2 (volume : Measure ℝ)\n\nabbrev CauchyCornerOperator := CauchyCornerHilbert →L[ℂ] CauchyCornerHilbert\n\nnoncomputable def cauchyKernelPairing (K : ℝ → ℝ → ℂ)\n    (f g : CauchyCornerHilbert) : ℂ :=\n  ∫ x : ℝ, star (g x) * (∫ y : ℝ, K x y * f y)\n\ndef cauchyRepresents (K : ℝ → ℝ → ℂ) (T : CauchyCornerOperator) : Prop :=\n  ∀ f g : CauchyCornerHilbert, inner ℂ g (T f) = cauchyKernelPairing K f g\n\ndef cauchyTraceSums (pairing : CauchyCornerHilbert → CauchyCornerHilbert → ℂ) : Set ℝ :=\n  {r | ∃ (n : ℕ) (input output : Fin n → CauchyCornerHilbert),\n    Orthonormal ℂ input ∧ Orthonormal ℂ output ∧\n      (∑ j, ‖pairing (input j) (output j)‖) = r}\n\ndef cauchyIsTraceClass (T : CauchyCornerOperator) : Prop :=\n  BddAbove (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyFullTraceNorm (T : CauchyCornerOperator) : ℝ :=\n  sSup (cauchyTraceSums (fun f g => inner ℂ g (T f)))\n\nnoncomputable def cauchyOnRectangle (left right : Set ℝ) (K : ℝ → ℝ → ℂ)\n    (x y : ℝ) : ℂ :=\n  left.indicator (fun u => right.indicator (K u) y) x\n\nnoncomputable def cauchyBlochFrequency (b θ : ℝ) (j : ℤ) : ℝ :=\n  (θ + 2 * Real.pi * (j : ℝ)) / b\n\nnoncomputable def cauchyBlochKernel (b θ : ℝ) : ℝ → ℝ → ℂ :=\n  cauchyOnRectangle (Ioo 0 b) (Ioo 0 b) (fun x y =>\n    ((2 * Real.pi / b : ℝ) : ℂ) *\n      (∑' j : ℤ,\n        let ξ := cauchyBlochFrequency b θ j\n        if 0 < ξ then\n          Complex.exp (-(ξ : ℂ)) *\n            Complex.exp (Complex.I * (ξ : ℂ) * ((x : ℂ) - (y : ℂ)))\n        else 0) -\n      (1 - Complex.I * ((x : ℂ) - (y : ℂ)))⁻¹)\n\nnoncomputable def cauchyBlochTraceNorm (b θ : ℝ) : ℝ :=\n  sSup (cauchyTraceSums (cauchyKernelPairing (cauchyBlochKernel b θ)))\n\nnoncomputable def cauchyBlochAverage (b : ℝ) : ℝ :=\n  (1 / (2 * Real.pi * b)) *\n    (∫ θ in Ioo 0 (2 * Real.pi), cauchyBlochTraceNorm b θ)\n\nnoncomputable def cauchyBlochProfile (c : ℝ) : ℝ :=\n  (2 / Real.pi) * (2 + (4 / c) * (∫ b in Ioo 0 (c / 4), cauchyBlochAverage b))\n\ndef wishpool_target_prop : Prop :=\n  (∀ b : ℝ, 0 < b →\n    (∀ θ : ℝ, ∃ T : CauchyCornerOperator,\n      cauchyRepresents (cauchyBlochKernel b θ) T ∧ cauchyIsTraceClass T) ∧\n    IntegrableOn (cauchyBlochTraceNorm b) (Ioo 0 (2 * Real.pi))) ∧\n  (∀ c : ℝ, 0 < c → IntegrableOn cauchyBlochAverage (Ioo 0 (c / 4))) ∧\n  ∃ C c₀ : ℝ, 0 ≤ C ∧ 4 < c₀ ∧ ∀ c : ℝ, c₀ ≤ c →\n    |cauchyBlochProfile c - 4 / Real.pi -\n      4 * (Real.log (c / 4)) ^ 2 / (Real.pi * c)| ≤ C * Real.log c / c\n",
+    "state": "preparing",
+    "target_digest": "05cd6b8bd493b8118a80b21f1feacc2efef8200a48b558d2e8cd01ae329e7fe1"
+  },
+  "target_id": "proposition"
+}
