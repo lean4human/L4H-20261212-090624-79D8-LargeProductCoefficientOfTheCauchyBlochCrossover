@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The open endpoints of the cell have Lebesgue measure zero. The source formulas concern strictly positive widths.",
+      "clause": "cell_hilbert_and_pairing",
+      "conclusion": "The pairing represents the source operator after restriction to the cell on input and extension by zero on output.",
+      "definitions": "The operator acts on complex Lebesgue square-integrable functions. The pairing conjugates the output test vector and is linear in the input.",
+      "dependencies": "The identification uses the rank-one convention in the model and the two-cell-coordinate indicator in the Lean kernel.",
+      "hypotheses": "The cell width is positive and the open interval has finite measure. The rectangle indicator in the kernel limits both integrals to that cell.",
+      "nonvacuity": "Every positive width has a nonempty interval, and its square-integrable vectors embed isometrically by zero extension.",
+      "quantifiers": "The source uses a complex space for each positive width. The kernel pairing is tested against every input and output vector.",
+      "scope_and_credit": "The conventions are those of loning in Model and theorem, immediately before the exact symbol definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A frequency equal to zero contributes zero at the phase seam. The open-square endpoint convention changes only a Lebesgue null set.",
+      "clause": "exact_bloch_difference",
+      "conclusion": "The kernel is the exact symbol minus its zeroth coefficient on the open cell square, with value zero off that square.",
+      "definitions": "The prefactor, exponential damping and signed complex phase are the source symbol expanded as a kernel. The reciprocal term is the kernel of the zeroth coefficient.",
+      "dependencies": "The rank-one action yields the exponential with the spatial difference in the stated order. The zeroth Fourier coefficient has the same Cauchy sign.",
+      "hypotheses": "Positive width makes the spacing between successive frequencies positive. The summands vanish whenever the corresponding frequency is nonpositive.",
+      "nonvacuity": "For every phase and positive width the positive-frequency tail is nonempty and geometrically damped.",
+      "quantifiers": "For each positive width and every real phase, the series ranges over all integers and includes exactly the strictly positive frequencies.",
+      "scope_and_credit": "Loning defines the symbol in Model and theorem and identifies the zeroth coefficient in The symbol and its Fourier coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty orthonormal families give the trace sum zero. Zero extension of the cell operator adds only zero singular values.",
+      "clause": "full_trace_norm",
+      "conclusion": "For a trace-class representative this supremum is the sum of the singular values, with the normalization of the full trace norm.",
+      "definitions": "The full trace norm is the supremum of sums of absolute matrix entries paired along the two families, with boundedness expressing trace class.",
+      "dependencies": "The pairing equality transfers the operator trace sums to the kernel trace sums used in the profile.",
+      "hypotheses": "The target supplies a trace-class representative of the exact difference at each real phase and each positive width.",
+      "nonvacuity": "The empty families ensure the set of sums is nonempty, and the target requires a finite upper bound for that same set.",
+      "quantifiers": "The trace sums range over all natural sizes and both independently chosen finite orthonormal families.",
+      "scope_and_credit": "The full operator trace norm is specified by loning in the model and used in the second requested calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict cutoff fixes the seam value for the operator requirement. Including or omitting the two phase endpoints gives the same Lebesgue integral.",
+      "clause": "trace_class_and_phase_average",
+      "conclusion": "The two explicit obligations justify the full trace-norm integrand and identify the Lean phase average with the source function of the width.",
+      "definitions": "The formula uses the finite trace-norm supremum for the kernel pairing and divides the phase integral by two pi times the cell width.",
+      "dependencies": "The written argument establishes phase continuity on the open period and geometric convergence of the rank-one series, and identifies the trace-class zeroth coefficient.",
+      "hypotheses": "The normalized phase measure is Lebesgue measure divided by two pi. The positivity of the cell width makes the additional width factor well-defined.",
+      "nonvacuity": "The phase interval has positive length. Integrability is asserted for the actual trace-norm function before it is used in the normalized average.",
+      "quantifiers": "Each positive width requires a trace-class representative for every real phase and an integrable trace norm over one period.",
+      "scope_and_credit": "This is the well-defined phase average used in the global question. The phase-uniform logarithmic estimate is separately posed in the first checklist item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The width interval may approach zero. The source proves the width average is bounded by two and continuous at positive widths, which supplies integrability on this interval.",
+      "clause": "width_integral_and_profile",
+      "conclusion": "The Lean profile implements the exact source profile using the width-integral expression of its intermediate average.",
+      "definitions": "The profile multiplies the sum of two and the length-normalized width integral by two divided by pi, as in the source.",
+      "dependencies": "The source obtains the width integral by a change of variables in the normalized average and controls the interval below unit width before estimating the tail.",
+      "hypotheses": "The product is positive in the integrability requirement. The integral ranges over positive widths smaller than one quarter of that product.",
+      "nonvacuity": "Each positive product gives a finite integration interval of positive length. Explicit integrability prevents a default value for an undefined integral from satisfying the statement.",
+      "quantifiers": "The width average must be integrable up to one quarter of every positive real product before the limiting expansion is asked for.",
+      "scope_and_credit": "This is the integration requested in issue 10021, second checklist item, and carried out in Integration of the endpoint estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An eventual bound is unchanged by raising its threshold above four. The source treats the fixed-positive-product physical limit as prior context.",
+      "clause": "large_product_expansion",
+      "conclusion": "The absolute remainder is bounded by a constant times the natural logarithm of the product divided by the product, with the same coefficient and sign as equation two.",
+      "definitions": "The deviation is the profile minus four divided by pi minus the positive leading term with the square of the natural logarithm of one quarter of the product.",
+      "dependencies": "The written argument integrates the phase-averaged cell estimate, then multiplies by four over the product and by the profile factor two over pi.",
+      "hypotheses": "The product tends to positive infinity. The chosen threshold may exceed four, so both the natural logarithm in the leading term and the stated error scale have positive arguments.",
+      "nonvacuity": "The quantified products form an unbounded ray and the comparison scale is positive there, so the error estimate constrains the actual remainder.",
+      "quantifiers": "There exist a single nonnegative real bound and a real threshold greater than four. The inequality then holds for every real product at or above that threshold.",
+      "scope_and_credit": "This is loning’s main question from the opening paragraph and second checklist item. Loning supplies the positive result in the later comment, equation two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f345a75b2ce701e8ddbc197fab02073c2f6316b582b6580a17f4c6539f4ccd0a",
+  "repository": "lean4human/L4H-20261212-090624-79D8-LargeProductCoefficientOfTheCauchyBlochCrossover",
+  "reviewer_operation": "site-review-cCEkBGnyk8rCVoa6OibnXea7bSXlBW6GimMvIEmJuD4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Loning’s opening paragraph and checklist item two explicitly ask for the global correction and error order. The later written proof fixes the complex cell, strict positive-frequency symbol, zeroth kernel, full trace norm, probability phase measure and width average. The target proves the trace-class and integrability obligations for those definitions and gives the same eventual absolute error estimate as equation two. The phase-uniform local estimate belongs to checklist item one and supplies the analytic input in the written proof. The two-floor, fixed-product physical limit is inherited context cited in that proof. Its prior identification of the profile fixes the order in which the product is then sent to infinity.",
+  "source_digest": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "它确定精确交叉的完整迹范数剖面的首个修正及系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The frequency cutoff excludes equality even at the seam. Open endpoints leave the Lebesgue integrals unchanged. The source supplies boundedness near zero width. The eventual product bound starts at a threshold greater than four.",
+        "correspondence": {
+          "conclusion": "The frozen inequality gives a positive leading correction of four times the square of the natural logarithm of one quarter of the product, over pi times the product, with remainder bounded by a fixed multiple of the logarithm of the product over the product.",
+          "correspondence": "Zero extension preserves the cell operator matrix entries and nonzero singular values. The normalized phase and width integrals in the source are the corresponding Lebesgue integrals in the target. The final quantifiers express the eventual absolute remainder bound.",
+          "definitions": "The target uses a zero-extended Cauchy cell kernel difference, the full trace norm of that difference, its normalized phase average and the normalized integral over the cell width.",
+          "hypotheses": "The cell width is positive, the phase ranges over the real line and product parameters are positive for the width integrals. Trace class and both integrability conditions are obligations of the target.",
+          "reviewer": "site-review-cCEkBGnyk8rCVoa6OibnXea7bSXlBW6GimMvIEmJuD4",
+          "scope": "The theorem concerns the fixed-product limiting profile defined by the exact symbol. The physical limit under the two depth floors is background from the earlier crossover cited in the written proof. The separately requested uniform local law is used in the written argument for the global coefficient.",
+          "source_statement": "The opening paragraph and the second checklist item of issue 10021 ask for the first correction to the exact full trace norm profile and an explicit error order. Equation two of the later comment states the answer encoded in the frozen target."
+        },
+        "dependencies": "The analytic argument uses the positive-frequency trace-class series, the zeroth Cauchy coefficient, adjacent-corner comparison, uniform control of the remaining Fourier coefficients and integration of the resulting phase average.",
+        "domains": "Cell functions are complex Lebesgue square-integrable functions on an open interval. The target extends them by zero on the real line, uses integer frequency indices and integrates one real phase period and a bounded interval of positive widths.",
+        "evidence": {
+          "audit_sha256": "0565afbef9164a517722b3bb8939b377455bd2c40eeab5f73955dbc64639306c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f345a75b2ce701e8ddbc197fab02073c2f6316b582b6580a17f4c6539f4ccd0a"
+        },
+        "nonvacuity": "Trace class and both integrability clauses ensure that the exact profile has finite defining quantities. The quantified product range is unbounded above, and the stated remainder scale is positive on that range.",
+        "preparer": "site-publication-04397cf8696481e96c30eb0e005da78836437dc5",
+        "reviewer": "site-review-cCEkBGnyk8rCVoa6OibnXea7bSXlBW6GimMvIEmJuD4",
+        "source_sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a",
+        "target_digest": "05cd6b8bd493b8118a80b21f1feacc2efef8200a48b558d2e8cd01ae329e7fe1"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "04397cf8696481e96c30eb0e005da78836437dc5",
         "sha256": "a202483c3116d411d412e0cfe6e0f2fb87d0c186e97f5cf77f2127e54448979a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05cd6b8bd493b8118a80b21f1feacc2efef8200a48b558d2e8cd01ae329e7fe1"
     }
   }
